@@ -1,19 +1,13 @@
 # Nexa
 
-Nexa is an independent peer-to-peer messaging app with its own brand. It does not connect to or impersonate WhatsApp.
+Nexa is an independent chat app prototype with email/password screens, peer-to-peer messages and audio/video calls, status, channels, settings, notifications, and a mobile-friendly installable web app.
 
-## Included
-- Local profile and private Nexa ID
-- Direct peer-to-peer text chat via PeerJS/WebRTC data channels
-- Browser voice/video calling with WebRTC
-- Local chat history and text status updates
-- Responsive web layout and PWA install metadata
+## Run
 
-## Important behavior
-There is no user account server or central message history. Both people must be online; exchange Nexa IDs manually. Messages are saved on the sender's device and delivered live to the connected peer. Calls need camera/microphone permission and HTTPS. PeerJS's public signaling broker is used for initial peer discovery; media and data flow peer-to-peer.
+Open the GitHub Pages site over HTTPS. On first visit, create an account with email and password. Use **Copy Nexa ID** to share your connection ID, then **Add contact** to connect to another user. Both people must be online at the same time for messages and calls.
 
-Run locally: `python3 -m http.server 8080 --directory outputs`, then visit `http://localhost:8080`.
+## Current limitations
 
-## Install
+This build avoids Supabase and has no hosted authentication or application database. Accounts, password hashes, settings, channels, statuses, and chat history are stored only in that browser. They do not sync between devices. Channels and statuses are device-local. Incoming notifications work only while the app is open in a background tab with browser permission; true push delivery needs a server. PeerJS's public signaling broker helps peers find each other; messages and call media go directly between peers. Group chat, file/media sharing, and end-to-end encryption are not implemented.
 
-The site is a Progressive Web App. On Android Chrome, open the published site, open the browser menu, and choose **Install app** or **Add to Home screen**. A signed native APK still requires Android packaging/signing tools.
+Install on Android from Chrome's menu with **Install app**. This installs the PWA; it is not a signed native APK.
